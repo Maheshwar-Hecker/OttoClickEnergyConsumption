@@ -9,6 +9,7 @@ const API_BASE = `http://${ESP32_IP}`;
 
 // Update interval (3 seconds for polling)
 let updateInterval = null;
+let autoSyncInterval = null;
 
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', function() {
@@ -17,6 +18,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Start status updates
     startStatusUpdates();
+    
+    // Start auto-sync (every 1 minute)
+    startAutoSync();
     
     // Initialize mobile menu
     initMobileMenu();
@@ -181,6 +185,32 @@ function saveTimer() {
 }
 
 // ==================== TIME SYNC ====================
+function startAutoSync() {
+    // Sync immediately on page load
+    autoSyncTime();
+    
+    // Auto-sync every 1 minute (60000 ms)
+    autoSyncInterval = setInterval(autoSyncTime, 60000);
+    console.log('⏰ Auto-sync enabled: Time will sync every minute');
+}
+
+function autoSyncTime() {
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const timeStr = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    
+    const route = `${API_BASE}/syncTime?h=${hours}&m=${minutes}`;
+    
+    fetch(route, { mode: 'no-cors' })
+        .then(() => {
+            console.log(`🔄 Auto-sync completed at ${timeStr}`);
+        })
+        .catch(error => {
+            console.log(`⚠️  Auto-sync skipped at ${timeStr}`);
+        });
+}
+
 function syncTime() {
     const now = new Date();
     const hours = now.getHours();
@@ -188,7 +218,7 @@ function syncTime() {
     const timeStr = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
     
     const route = `${API_BASE}/syncTime?h=${hours}&m=${minutes}`;
-    console.log(`🕐 Syncing ESP32 time`);
+    console.log(`🕐 Manual sync: Syncing ESP32 time`);
     console.log(`🔗 Route: ${route}`);
     console.log(`⏰ Local time: ${timeStr}`);
     
@@ -231,6 +261,9 @@ window.addEventListener('beforeunload', function() {
     if (updateInterval) {
         clearInterval(updateInterval);
     }
+    if (autoSyncInterval) {
+        clearInterval(autoSyncInterval);
+    }
 });
 
 // ==================== CONSOLE INFO ====================
@@ -260,5 +293,6 @@ Available API Routes:
 
 💡 All API calls logged below with full details
 📊 Connection status updates every 3 seconds
+⏰ Auto time-sync every 1 minute
 
 `);

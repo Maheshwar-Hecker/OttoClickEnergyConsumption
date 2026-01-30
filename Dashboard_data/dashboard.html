@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Dashboard - OTTOCLICK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <img src="../constants/OTTOCLICK-Logo.png" alt="OTTOCLICK" class="logo-img">
+            </a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#about" class="nav-link">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../EnergyDashboard/energyDashboard.html" class="nav-link">Energy Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#reach" class="nav-link">Reach Us <i class="fas fa-chevron-down"></i></a>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="back-button">
+                    <a href="../EnergyDashboard/energyDashboard.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Facilities</span>
+                    </a>
+                </div>
+                <div class="facility-info">
+                    <div class="facility-title">
+                        <h1 id="facilityName">Loading...</h1>
+                        <span class="status-badge online" id="facilityStatus">
+                            <span class="status-dot"></span>
+                            Online
+                        </span>
+                    </div>
+                    <p class="facility-location" id="facilityLocation">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Loading location...</span>
+                    </p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" id="exportBtn" onclick="exportReport()">
+                        <i class="fas fa-download"></i>
+                        <span>Export Report</span>
+                    </button>
+                    <button class="action-btn primary" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Main Content -->
+    <section class="dashboard-content">
+        <div class="container">
+            <!-- Real-Time Monitoring Section -->
+            <div class="realtime-monitor" data-section="realtime-monitor">
+                <div class="monitor-card">
+                    <div class="monitor-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="monitor-info">
+                        <h4>Real-Time Consumption</h4>
+                        <p class="monitor-value" id="realtimeConsumption">0 kW</p>
+                        <span class="monitor-change positive" id="consumptionChange">+0%</span>
+                    </div>
+                </div>
+                <div class="monitor-card">
+                    <div class="monitor-icon carbon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="monitor-info">
+                        <h4>Carbon Emissions</h4>
+                        <p class="monitor-value" id="carbonEmissions">0 kg CO₂</p>
+                        <span class="monitor-change negative" id="carbonChange">-0%</span>
+                    </div>
+                </div>
+                <div class="monitor-card">
+                    <div class="monitor-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="monitor-info">
+                        <h4>Energy Saved Today</h4>
+                        <p class="monitor-value" id="energySaved">0 kWh</p>
+                        <span class="monitor-change positive" id="savedChange">+0%</span>
+                    </div>
+                </div>
+                <div class="monitor-card">
+                    <div class="monitor-icon cost">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="monitor-info">
+                        <h4>Cost Savings</h4>
+                        <p class="monitor-value" id="costSavings">₹0</p>
+                        <span class="monitor-change positive" id="costChange">+0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 1: Energy Sources, Overall Usage, Trend Analysis -->
+            <div class="dashboard-row">
+                <div class="dashboard-card" data-section="energy-sources">
+                    <div class="card-header">
+                        <h3>Energy Sources</h3>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="energySourcesChart"></canvas>
+                        <div class="legend-container" id="energySourcesLegend"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-section="overall-usage">
+                    <div class="card-header">
+                        <h3>Overall Energy Usage</h3>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="overallUsageChart"></canvas>
+                        <div class="usage-details">
+                            <div class="usage-stat">
+                                <span class="stat-label">Today's Peak</span>
+                                <span class="stat-value" id="peakUsage">0 kW</span>
+                            </div>
+                            <div class="usage-stat">
+                                <span class="stat-label">Average Load</span>
+                                <span class="stat-value" id="avgLoad">0 kW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-section="trend-analysis">
+                    <div class="card-header">
+                        <h3>Trend Analysis</h3>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="trendAnalysisChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Average Consumption, Power Quality -->
+            <div class="dashboard-row">
+                <div class="dashboard-card wide" data-section="avg-consumption">
+                    <div class="card-header">
+                        <h3>Average Energy Consumption by Sector</h3>
+                        <div class="card-filters">
+                            <button class="filter-btn active" data-filter="industry">Industry</button>
+                            <button class="filter-btn" data-filter="retail">Retail</button>
+                        </div>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="avgConsumptionChart"></canvas>
+                        <div class="consumption-stats">
+                            <div class="stat-box">
+                                <span class="stat-label">Lighting</span>
+                                <span class="stat-value" id="lightingCost">₹0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">HVAC</span>
+                                <span class="stat-value" id="hvacCost">₹0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Equipment</span>
+                                <span class="stat-value" id="equipmentCost">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-section="power-quality">
+                    <div class="card-header">
+                        <h3>Power Quality Analysis</h3>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="powerQualityChart"></canvas>
+                        <div class="quality-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Power Factor</span>
+                                <span class="metric-value" id="powerFactorValue">0.95</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">THD</span>
+                                <span class="metric-value" id="thdValue">2.3%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Frequency</span>
+                                <span class="metric-value" id="frequencyValue">50 Hz</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Voltage Variation</span>
+                                <span class="metric-value" id="voltageVariationValue">±1.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Monthly Consumption, Production Costs -->
+            <div class="dashboard-row">
+                <div class="dashboard-card" data-section="monthly-consumption">
+                    <div class="card-header">
+                        <h3>Monthly Energy Consumption</h3>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="monthlyConsumptionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-section="production-costs">
+                    <div class="card-header">
+                        <h3>Monthly Production Costs (per wh)</h3>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="productionCostsChart"></canvas>
+                        <div class="cost-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #4A90E2;"></span>
+                                <span>Equipment</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #FFA726;"></span>
+                                <span>Labor</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #4CAF50;"></span>
+                                <span>Overhead</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #9D8CFF;"></span>
+                                <span>Materials</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 4: Real-time Alerts -->
+            <div class="dashboard-row">
+                <div class="dashboard-card full-width" data-section="alerts">
+                    <div class="card-header">
+                        <h3>Real-time Alerts & Notifications</h3>
+                        <button class="card-menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="alerts-container">
+                            <div class="alert-item info">
+                                <div class="alert-icon">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="alert-content">
+                                    <h4>Normal Operation</h4>
+                                    <p>All systems operating within normal parameters</p>
+                                    <span class="alert-time">2 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="alert-item warning">
+                                <div class="alert-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="alert-content">
+                                    <h4>Peak Hour Warning</h4>
+                                    <p>Approaching peak consumption hours (4:00 PM - 7:00 PM)</p>
+                                    <span class="alert-time">15 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="alert-item success">
+                                <div class="alert-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="alert-content">
+                                    <h4>Efficiency Target Met</h4>
+                                    <p>Monthly efficiency target of 90% achieved</p>
+                                    <span class="alert-time">1 hour ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-text">OTTO<span class="logo-highlight">CLICK</span></span>
+                    </div>
+                    <p>Your trusted partner in smart energy management. Building sustainable solutions for a greener future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="#">Energy Monitoring</a></li>
+                            <li><a href="#">Smart Metering</a></li>
+                            <li><a href="#">Analytics Platform</a></li>
+                            <li><a href="#">IoT Integration</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Partners</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 OttoClick. All rights reserved. Powering smart energy solutions with <span class="heart">❤</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-backdrop"></div>
+        <div class="settings-container">
+            <div class="settings-header">
+                <h2>
+                    <i class="fas fa-cog"></i>
+                    Dashboard Settings
+                </h2>
+                <button class="settings-close" id="settingsClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="settings-body">
+                <h3>Visible Data Cards</h3>
+                <p class="settings-desc">Toggle which data cards you want to display on your dashboard</p>
+                <div class="settings-options">
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="realtime-monitor" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Real-Time Monitoring</span>
+                                <span class="setting-subtitle">Live consumption, emissions & cost data</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="energy-sources" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Energy Sources</span>
+                                <span class="setting-subtitle">Distribution pie chart</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="overall-usage" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Overall Energy Usage</span>
+                                <span class="setting-subtitle">Efficiency gauge & peak stats</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="trend-analysis" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Trend Analysis</span>
+                                <span class="setting-subtitle">7-day consumption trends</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="avg-consumption" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Consumption by Sector</span>
+                                <span class="setting-subtitle">Lighting, HVAC, Equipment breakdown</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="power-quality" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Power Quality Analysis</span>
+                                <span class="setting-subtitle">Voltage, frequency & quality metrics</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="monthly-consumption" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Monthly Consumption</span>
+                                <span class="setting-subtitle">12-month energy usage</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="production-costs" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Production Costs</span>
+                                <span class="setting-subtitle">Monthly cost breakdown</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="alerts" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Alerts & Notifications</span>
+                                <span class="setting-subtitle">Real-time system alerts</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-footer">
+                <button class="settings-btn reset" id="resetSettings">Reset to Default</button>
+                <button class="settings-btn apply" id="applySettings">Apply Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

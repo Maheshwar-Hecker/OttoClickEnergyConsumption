@@ -63,11 +63,11 @@
                     </p>
                 </div>
                 <div class="header-actions">
-                    <button class="action-btn">
+                    <button class="action-btn" id="exportBtn" onclick="exportReport()">
                         <i class="fas fa-download"></i>
                         <span>Export Report</span>
                     </button>
-                    <button class="action-btn primary">
+                    <button class="action-btn primary" id="settingsBtn">
                         <i class="fas fa-cog"></i>
                         <span>Settings</span>
                     </button>
@@ -80,7 +80,7 @@
     <section class="dashboard-content">
         <div class="container">
             <!-- Real-Time Monitoring Section -->
-            <div class="realtime-monitor">
+            <div class="realtime-monitor" data-section="realtime-monitor">
                 <div class="monitor-card">
                     <div class="monitor-icon">
                         <i class="fas fa-bolt"></i>
@@ -125,7 +125,7 @@
 
             <!-- Row 1: Energy Sources, Overall Usage, Trend Analysis -->
             <div class="dashboard-row">
-                <div class="dashboard-card">
+                <div class="dashboard-card" data-section="energy-sources">
                     <div class="card-header">
                         <h3>Energy Sources</h3>
                         <button class="card-menu">
@@ -138,7 +138,7 @@
                     </div>
                 </div>
 
-                <div class="dashboard-card">
+                <div class="dashboard-card" data-section="overall-usage">
                     <div class="card-header">
                         <h3>Overall Energy Usage</h3>
                         <button class="card-menu">
@@ -160,7 +160,7 @@
                     </div>
                 </div>
 
-                <div class="dashboard-card">
+                <div class="dashboard-card" data-section="trend-analysis">
                     <div class="card-header">
                         <h3>Trend Analysis</h3>
                         <button class="card-menu">
@@ -175,7 +175,7 @@
 
             <!-- Row 2: Average Consumption, Power Quality -->
             <div class="dashboard-row">
-                <div class="dashboard-card wide">
+                <div class="dashboard-card wide" data-section="avg-consumption">
                     <div class="card-header">
                         <h3>Average Energy Consumption by Sector</h3>
                         <div class="card-filters">
@@ -205,7 +205,7 @@
                     </div>
                 </div>
 
-                <div class="dashboard-card">
+                <div class="dashboard-card" data-section="power-quality">
                     <div class="card-header">
                         <h3>Power Quality Analysis</h3>
                         <button class="card-menu">
@@ -238,7 +238,7 @@
 
             <!-- Row 3: Monthly Consumption, Production Costs -->
             <div class="dashboard-row">
-                <div class="dashboard-card">
+                <div class="dashboard-card" data-section="monthly-consumption">
                     <div class="card-header">
                         <h3>Monthly Energy Consumption</h3>
                         <button class="card-menu">
@@ -250,7 +250,7 @@
                     </div>
                 </div>
 
-                <div class="dashboard-card">
+                <div class="dashboard-card" data-section="production-costs">
                     <div class="card-header">
                         <h3>Monthly Production Costs (per wh)</h3>
                         <button class="card-menu">
@@ -283,7 +283,7 @@
 
             <!-- Row 4: Real-time Alerts -->
             <div class="dashboard-row">
-                <div class="dashboard-card full-width">
+                <div class="dashboard-card full-width" data-section="alerts">
                     <div class="card-header">
                         <h3>Real-time Alerts & Notifications</h3>
                         <button class="card-menu">
@@ -385,6 +385,123 @@
         </div>
     </footer>
 
+    <!-- Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-backdrop"></div>
+        <div class="settings-container">
+            <div class="settings-header">
+                <h2>
+                    <i class="fas fa-cog"></i>
+                    Dashboard Settings
+                </h2>
+                <button class="settings-close" id="settingsClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="settings-body">
+                <h3>Visible Data Cards</h3>
+                <p class="settings-desc">Toggle which data cards you want to display on your dashboard</p>
+                <div class="settings-options">
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="realtime-monitor" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Real-Time Monitoring</span>
+                                <span class="setting-subtitle">Live consumption, emissions & cost data</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="energy-sources" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Energy Sources</span>
+                                <span class="setting-subtitle">Distribution pie chart</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="overall-usage" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Overall Energy Usage</span>
+                                <span class="setting-subtitle">Efficiency gauge & peak stats</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="trend-analysis" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Trend Analysis</span>
+                                <span class="setting-subtitle">7-day consumption trends</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="avg-consumption" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Consumption by Sector</span>
+                                <span class="setting-subtitle">Lighting, HVAC, Equipment breakdown</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="power-quality" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Power Quality Analysis</span>
+                                <span class="setting-subtitle">Voltage, frequency & quality metrics</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="monthly-consumption" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Monthly Consumption</span>
+                                <span class="setting-subtitle">12-month energy usage</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="production-costs" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Production Costs</span>
+                                <span class="setting-subtitle">Monthly cost breakdown</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" class="setting-checkbox" data-target="alerts" checked>
+                            <span class="checkbox-custom"></span>
+                            <div class="setting-info">
+                                <span class="setting-title">Alerts & Notifications</span>
+                                <span class="setting-subtitle">Real-time system alerts</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-footer">
+                <button class="settings-btn reset" id="resetSettings">Reset to Default</button>
+                <button class="settings-btn apply" id="applySettings">Apply Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

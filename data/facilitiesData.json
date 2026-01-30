@@ -1,0 +1,136 @@
+{
+  "facilities": [
+    {
+      "id": 1,
+      "name": "CSJMU",
+      "fullName": "Chhatrapati Shahu Ji Maharaj University",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-university",
+      "currentLoad": 245,
+      "todayUsage": 3840,
+      "efficiency": 92,
+      "description": "Smart energy monitoring system deployed across university campus with real-time analytics and automated controls."
+    },
+    {
+      "id": 2,
+      "name": "HBTU",
+      "fullName": "Harcourt Butler Technical University",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-graduation-cap",
+      "currentLoad": 312,
+      "todayUsage": 4920,
+      "efficiency": 89,
+      "description": "Advanced energy management infrastructure with IoT sensors monitoring power consumption across all departments."
+    },
+    {
+      "id": 3,
+      "name": "NRI City",
+      "fullName": "NRI City Township",
+      "location": "Greater Noida",
+      "status": "online",
+      "icon": "fa-building",
+      "currentLoad": 187,
+      "todayUsage": 2650,
+      "efficiency": 94,
+      "description": "Residential complex with smart meters and energy-efficient lighting controls for optimal power management."
+    },
+    {
+      "id": 4,
+      "name": "Corenthum Business Park",
+      "fullName": "Corenthum Business Park",
+      "location": "Sector -62, Noida U.P",
+      "status": "online",
+      "icon": "fa-briefcase",
+      "currentLoad": 428,
+      "todayUsage": 6120,
+      "efficiency": 87,
+      "description": "Commercial complex with comprehensive energy monitoring and automated climate control systems."
+    },
+    {
+      "id": 5,
+      "name": "Radisson Blu",
+      "fullName": "Radisson Blu Hotel",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-hotel",
+      "currentLoad": 356,
+      "todayUsage": 5480,
+      "efficiency": 91,
+      "description": "Luxury hotel with smart energy systems managing lighting, HVAC, and power distribution efficiently."
+    },
+    {
+      "id": 6,
+      "name": "V-Mart",
+      "fullName": "V-Mart Retail Store",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-shopping-cart",
+      "currentLoad": 198,
+      "todayUsage": 3120,
+      "efficiency": 88,
+      "description": "Retail outlet with automated energy monitoring for refrigeration, lighting, and air conditioning systems."
+    },
+    {
+      "id": 7,
+      "name": "Zudio",
+      "fullName": "Zudio Fashion Store",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-store",
+      "currentLoad": 176,
+      "todayUsage": 2890,
+      "efficiency": 90,
+      "description": "Fashion retail store with energy-efficient LED lighting and smart power management solutions."
+    },
+    {
+      "id": 8,
+      "name": "Hyatt Regency",
+      "fullName": "Hyatt Regency Hotel",
+      "location": "Lucknow, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-hotel",
+      "currentLoad": 412,
+      "todayUsage": 6340,
+      "efficiency": 86,
+      "description": "Premium hotel with comprehensive building automation and energy management systems."
+    },
+    {
+      "id": 9,
+      "name": "Shri Vinayak Ganga Valley",
+      "fullName": "Shri Vinayak Ganga Valley",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-home",
+      "currentLoad": 224,
+      "todayUsage": 3560,
+      "efficiency": 93,
+      "description": "Residential township with smart grid integration and solar power optimization systems."
+    },
+    {
+      "id": 10,
+      "name": "Royal Developers",
+      "fullName": "Royal Developers Complex",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-building",
+      "currentLoad": 289,
+      "todayUsage": 4450,
+      "efficiency": 89,
+      "description": "Commercial and residential development with centralized energy monitoring and control infrastructure."
+    },
+    {
+      "id": 11,
+      "name": "The Bagh Villa",
+      "fullName": "The Bagh Villa Resort",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "icon": "fa-tree",
+      "currentLoad": 143,
+      "todayUsage": 2340,
+      "efficiency": 95,
+      "description": "Eco-friendly resort with solar integration and advanced energy conservation systems."
+    }
+  ]
+}

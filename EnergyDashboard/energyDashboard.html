@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Dashboard - OTTOCLICK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <img src="../constants/OTTOCLICK-Logo.png" alt="OTTOCLICK" class="logo-img">
+            </a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#solution" class="nav-link">Our Solution <i class="fas fa-chevron-down"></i></a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about" class="nav-link">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#products" class="nav-link">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="energyDashboard.html" class="nav-link active">Energy Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#blog" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#reach" class="nav-link">Reach Us <i class="fas fa-chevron-down"></i></a>
+                </li>
+            </ul>
+            
+            <button class="estimate-btn">
+                <span>ESTIMATE</span>
+                <i class="fas fa-question-circle"></i>
+            </button>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="energy-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="title-word">Energy</span>
+                <span class="title-word brand-word">Consumption</span>
+                <span class="title-word">Dashboard</span>
+            </h1>
+            
+            <p class="hero-description">
+                Real-time monitoring and insights into energy consumption across multiple facilities.
+                Track, analyze, and optimize your energy usage with our advanced smart metering solutions.
+            </p>
+        </div>
+    </section>
+
+    <!-- Dashboard Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Real-Time Monitoring</h3>
+                    <p>Track energy consumption in real-time across all connected facilities with instant updates and live data visualization.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Gain insights from comprehensive analytics, historical data comparisons, and predictive consumption patterns.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Energy Optimization</h3>
+                    <p>Identify opportunities to reduce consumption, lower costs, and minimize your environmental footprint.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Dashboard Section -->
+    <section class="facilities-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Installations</span>
+                <h2 class="section-title">
+                    <span class="title-word">Connected</span>
+                    <span class="title-word">Facilities</span>
+                </h2>
+                <p class="section-subtitle">Monitor energy consumption across our network of smart-enabled facilities</p>
+            </div>
+            
+            <div class="facilities-grid" id="facilitiesGrid">
+                <!-- Facilities will be loaded dynamically from JSON -->
+            </div>
+            
+            <div class="view-more-container">
+                <button class="view-more-btn" id="viewMoreBtn">
+                    <span>View More Facilities</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Dashboard Features</span>
+                <h2 class="section-title">
+                    <span class="title-word">Powerful</span>
+                    <span class="title-word">Monitoring</span>
+                    <span class="title-word">Tools</span>
+                </h2>
+                <p class="section-subtitle">Everything you need to manage energy consumption effectively</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>24/7 Monitoring</h4>
+                    <p>Round-the-clock surveillance of energy metrics with instant alerts for anomalies.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h4>Data Export</h4>
+                    <p>Download consumption reports in multiple formats for analysis and compliance.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h4>Smart Alerts</h4>
+                    <p>Customizable notifications for peak usage, outages, and efficiency thresholds.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4>Mobile Access</h4>
+                    <p>Monitor and control energy systems from anywhere with our mobile app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-text">OTTO<span class="logo-highlight">CLICK</span></span>
+                    </div>
+                    <p>Your trusted partner in smart energy management. Building sustainable solutions for a greener future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="#">Energy Monitoring</a></li>
+                            <li><a href="#">Smart Metering</a></li>
+                            <li><a href="#">Analytics Platform</a></li>
+                            <li><a href="#">IoT Integration</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Partners</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 OttoClick. All rights reserved. Powering smart energy solutions with <span class="heart">❤</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

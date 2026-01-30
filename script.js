@@ -471,6 +471,43 @@ window.addEventListener('scroll', debounce(() => {
     // Your scroll handler code here
 }, 10));
 
+// ==================== AUDIT REPORT MODAL ====================
+const reportModal = document.getElementById('reportModal');
+const modalImage = document.getElementById('modalImage');
+const modalClose = document.getElementById('modalClose');
+const auditCards = document.querySelectorAll('.audit-card');
+
+// Open modal when clicking on audit card
+auditCards.forEach(card => {
+    card.addEventListener('click', () => {
+        const reportSrc = card.getAttribute('data-report');
+        modalImage.src = reportSrc;
+        reportModal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    });
+});
+
+// Close modal when clicking close button
+modalClose.addEventListener('click', () => {
+    reportModal.classList.remove('active');
+    document.body.style.overflow = ''; // Restore scrolling
+});
+
+// Close modal when clicking backdrop
+const modalBackdrop = document.querySelector('.modal-backdrop');
+modalBackdrop.addEventListener('click', () => {
+    reportModal.classList.remove('active');
+    document.body.style.overflow = '';
+});
+
+// Close modal on ESC key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && reportModal.classList.contains('active')) {
+        reportModal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+});
+
 // ==================== CONSOLE MESSAGE ====================
 console.log('%c🚀 OTTOCLICK Dashboard Loaded Successfully!', 'color: #9D8CFF; font-size: 20px; font-weight: bold; text-shadow: 0 0 10px rgba(157, 140, 255, 0.5);');
 console.log('%cBuilt with ❤ for Smart Living', 'color: #b388ff; font-size: 14px;');

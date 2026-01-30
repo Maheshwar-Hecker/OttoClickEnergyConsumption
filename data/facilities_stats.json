@@ -1,0 +1,664 @@
+{
+  "facilities": [
+    {
+      "id": 1,
+      "name": "CSJMU",
+      "fullName": "Chhatrapati Shahu Ji Maharaj University",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "efficiency": 92,
+      "currentLoad": 245,
+      "todayUsage": 3840,
+      "energySources": {
+        "solar": 45,
+        "grid": 35,
+        "wind": 15,
+        "generator": 5
+      },
+      "trendData": {
+        "last7Days": [920, 885, 950, 890, 910, 875, 920]
+      },
+      "consumptionBySector": {
+        "lighting": 320,
+        "hvac": 560,
+        "equipment": 380,
+        "others": 180
+      },
+      "powerQuality": {
+        "phaseR": 230,
+        "phaseY": 228,
+        "phaseB": 232,
+        "powerFactor": 0.95,
+        "thd": 2.3,
+        "frequency": 50.1,
+        "voltageVariation": 1.2
+      },
+      "monthlyConsumption": [18500, 17800, 19200, 18900, 19500, 20100, 19800, 19200, 18500, 18900, 19300, 19600],
+      "productionCosts": {
+        "energyCost": [52000, 51200, 54800, 53400, 55800, 57200, 56400, 54800, 52800, 53900, 55100, 55900],
+        "maintenanceCost": [12000, 11500, 13200, 12800, 13500, 14100, 13800, 13200, 12600, 12900, 13300, 13600],
+        "otherCosts": [6500, 6200, 7100, 6900, 7300, 7600, 7400, 7100, 6800, 7000, 7200, 7350]
+      },
+      "alerts": [
+        {
+          "type": "info",
+          "title": "Scheduled Maintenance",
+          "message": "System maintenance planned for next week",
+          "time": "2 hours ago"
+        },
+        {
+          "type": "success",
+          "title": "Energy Savings",
+          "message": "15% reduction in consumption this month",
+          "time": "5 hours ago"
+        },
+        {
+          "type": "warning",
+          "title": "Peak Load Alert",
+          "message": "Approaching peak capacity in Block A",
+          "time": "1 day ago"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "HBTU",
+      "fullName": "Harcourt Butler Technical University",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "efficiency": 89,
+      "currentLoad": 312,
+      "todayUsage": 4920,
+      "energySources": {
+        "solar": 40,
+        "grid": 42,
+        "wind": 12,
+        "generator": 6
+      },
+      "trendData": {
+        "last7Days": [1150, 1090, 1180, 1120, 1165, 1100, 1140]
+      },
+      "consumptionBySector": {
+        "lighting": 410,
+        "hvac": 720,
+        "equipment": 490,
+        "others": 230
+      },
+      "powerQuality": {
+        "phaseR": 229,
+        "phaseY": 231,
+        "phaseB": 230,
+        "powerFactor": 0.93,
+        "thd": 2.8,
+        "frequency": 50.0,
+        "voltageVariation": 1.5
+      },
+      "monthlyConsumption": [23500, 22900, 24600, 24100, 25200, 25800, 25300, 24600, 23800, 24200, 24700, 25100],
+      "productionCosts": {
+        "energyCost": [66800, 65200, 70100, 68700, 71900, 73600, 72100, 70100, 67900, 69000, 70400, 71600],
+        "maintenanceCost": [15400, 15000, 16300, 15900, 16600, 17100, 16700, 16300, 15700, 16000, 16400, 16800],
+        "otherCosts": [8300, 8100, 8900, 8700, 9100, 9400, 9200, 8900, 8600, 8800, 9000, 9200]
+      },
+      "alerts": [
+        {
+          "type": "success",
+          "title": "Optimization Complete",
+          "message": "HVAC system optimization completed successfully",
+          "time": "1 hour ago"
+        },
+        {
+          "type": "info",
+          "title": "System Update",
+          "message": "New firmware update available for smart meters",
+          "time": "3 hours ago"
+        },
+        {
+          "type": "info",
+          "title": "Report Generated",
+          "message": "Monthly consumption report is ready",
+          "time": "6 hours ago"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "NRI City",
+      "fullName": "NRI City Township",
+      "location": "Greater Noida",
+      "status": "online",
+      "efficiency": 94,
+      "currentLoad": 187,
+      "todayUsage": 2650,
+      "energySources": {
+        "solar": 52,
+        "grid": 30,
+        "wind": 13,
+        "generator": 5
+      },
+      "trendData": {
+        "last7Days": [780, 750, 795, 765, 785, 755, 790]
+      },
+      "consumptionBySector": {
+        "lighting": 280,
+        "hvac": 480,
+        "equipment": 320,
+        "others": 150
+      },
+      "powerQuality": {
+        "phaseR": 231,
+        "phaseY": 229,
+        "phaseB": 230,
+        "powerFactor": 0.96,
+        "thd": 1.9,
+        "frequency": 50.2,
+        "voltageVariation": 0.9
+      },
+      "monthlyConsumption": [16200, 15800, 17100, 16700, 17400, 18000, 17600, 17100, 16500, 16800, 17200, 17500],
+      "productionCosts": {
+        "energyCost": [43700, 42600, 46100, 45000, 46900, 48500, 47400, 46100, 44500, 45300, 46400, 47200],
+        "maintenanceCost": [10200, 9900, 10800, 10500, 11000, 11400, 11100, 10800, 10400, 10600, 10900, 11100],
+        "otherCosts": [5500, 5400, 5900, 5700, 6000, 6300, 6100, 5900, 5700, 5800, 5950, 6100]
+      },
+      "alerts": [
+        {
+          "type": "success",
+          "title": "Solar Performance",
+          "message": "Solar panels achieving 98% efficiency",
+          "time": "30 minutes ago"
+        },
+        {
+          "type": "info",
+          "title": "Resident Portal",
+          "message": "New energy dashboard available for residents",
+          "time": "4 hours ago"
+        },
+        {
+          "type": "success",
+          "title": "Cost Reduction",
+          "message": "Energy costs reduced by 12% this quarter",
+          "time": "1 day ago"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Koramangala Business Park",
+      "fullName": "Koramangala Business Park",
+      "location": "Bangalore, Karnataka",
+      "status": "online",
+      "efficiency": 87,
+      "currentLoad": 428,
+      "todayUsage": 6120,
+      "energySources": {
+        "solar": 38,
+        "grid": 45,
+        "wind": 10,
+        "generator": 7
+      },
+      "trendData": {
+        "last7Days": [1420, 1380, 1450, 1395, 1430, 1370, 1410]
+      },
+      "consumptionBySector": {
+        "lighting": 510,
+        "hvac": 890,
+        "equipment": 610,
+        "others": 280
+      },
+      "powerQuality": {
+        "phaseR": 228,
+        "phaseY": 230,
+        "phaseB": 229,
+        "powerFactor": 0.91,
+        "thd": 3.2,
+        "frequency": 49.9,
+        "voltageVariation": 1.8
+      },
+      "monthlyConsumption": [29500, 28700, 31000, 30200, 31500, 32400, 31800, 30900, 29800, 30400, 31100, 31600],
+      "productionCosts": {
+        "energyCost": [84200, 81800, 88400, 86100, 89800, 92400, 90600, 88100, 84900, 86700, 88700, 90100],
+        "maintenanceCost": [19400, 18900, 20500, 19900, 20800, 21400, 21000, 20400, 19700, 20100, 20600, 21000],
+        "otherCosts": [10400, 10100, 11000, 10700, 11200, 11500, 11300, 10900, 10600, 10800, 11100, 11300]
+      },
+      "alerts": [
+        {
+          "type": "warning",
+          "title": "High Demand",
+          "message": "Power demand exceeding forecast by 8%",
+          "time": "45 minutes ago"
+        },
+        {
+          "type": "info",
+          "title": "Tenant Alert",
+          "message": "Floor 3 experiencing minor fluctuations",
+          "time": "2 hours ago"
+        },
+        {
+          "type": "success",
+          "title": "Backup Ready",
+          "message": "Generator maintenance completed",
+          "time": "5 hours ago"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Radisson Blu",
+      "fullName": "Radisson Blu Hotel",
+      "location": "Lucknow, Uttar Pradesh",
+      "status": "online",
+      "efficiency": 90,
+      "currentLoad": 295,
+      "todayUsage": 4320,
+      "energySources": {
+        "solar": 35,
+        "grid": 48,
+        "wind": 8,
+        "generator": 9
+      },
+      "trendData": {
+        "last7Days": [1050, 1020, 1080, 1030, 1065, 1015, 1055]
+      },
+      "consumptionBySector": {
+        "lighting": 380,
+        "hvac": 660,
+        "equipment": 450,
+        "others": 210
+      },
+      "powerQuality": {
+        "phaseR": 230,
+        "phaseY": 229,
+        "phaseB": 231,
+        "powerFactor": 0.94,
+        "thd": 2.5,
+        "frequency": 50.1,
+        "voltageVariation": 1.3
+      },
+      "monthlyConsumption": [21500, 20900, 22600, 22000, 23000, 23700, 23200, 22500, 21700, 22100, 22600, 23000],
+      "productionCosts": {
+        "energyCost": [61300, 59600, 64500, 62700, 65600, 67600, 66200, 64100, 61900, 63000, 64500, 65600],
+        "maintenanceCost": [14100, 13700, 14900, 14500, 15200, 15700, 15300, 14800, 14300, 14600, 14900, 15200],
+        "otherCosts": [7600, 7400, 8000, 7800, 8200, 8400, 8200, 7900, 7700, 7850, 8050, 8200]
+      },
+      "alerts": [
+        {
+          "type": "info",
+          "title": "Guest Services",
+          "message": "Energy dashboard now available in guest rooms",
+          "time": "1 hour ago"
+        },
+        {
+          "type": "success",
+          "title": "Certification",
+          "message": "Achieved green building certification",
+          "time": "3 hours ago"
+        },
+        {
+          "type": "info",
+          "title": "Kitchen Equipment",
+          "message": "New energy-efficient appliances installed",
+          "time": "1 day ago"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "V-Mart",
+      "fullName": "V-Mart Retail Store",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "efficiency": 88,
+      "currentLoad": 175,
+      "todayUsage": 2480,
+      "energySources": {
+        "solar": 42,
+        "grid": 40,
+        "wind": 11,
+        "generator": 7
+      },
+      "trendData": {
+        "last7Days": [720, 695, 745, 710, 735, 690, 725]
+      },
+      "consumptionBySector": {
+        "lighting": 260,
+        "hvac": 450,
+        "equipment": 300,
+        "others": 140
+      },
+      "powerQuality": {
+        "phaseR": 229,
+        "phaseY": 230,
+        "phaseB": 228,
+        "powerFactor": 0.92,
+        "thd": 2.7,
+        "frequency": 50.0,
+        "voltageVariation": 1.4
+      },
+      "monthlyConsumption": [15100, 14700, 15900, 15500, 16200, 16700, 16300, 15800, 15200, 15500, 15900, 16200],
+      "productionCosts": {
+        "energyCost": [43000, 41900, 45300, 44200, 46200, 47600, 46500, 45000, 43400, 44200, 45300, 46200],
+        "maintenanceCost": [9900, 9600, 10400, 10200, 10700, 11000, 10700, 10400, 10000, 10200, 10500, 10700],
+        "otherCosts": [5300, 5200, 5600, 5500, 5750, 5950, 5800, 5600, 5400, 5500, 5650, 5750]
+      },
+      "alerts": [
+        {
+          "type": "success",
+          "title": "LED Upgrade",
+          "message": "All store lighting upgraded to LED",
+          "time": "2 hours ago"
+        },
+        {
+          "type": "info",
+          "title": "Store Hours",
+          "message": "Extended hours affecting energy schedule",
+          "time": "5 hours ago"
+        },
+        {
+          "type": "warning",
+          "title": "AC Maintenance",
+          "message": "Air conditioning unit due for service",
+          "time": "1 day ago"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Zudio",
+      "fullName": "Zudio Fashion Store",
+      "location": "Lucknow, Uttar Pradesh",
+      "status": "online",
+      "efficiency": 91,
+      "currentLoad": 165,
+      "todayUsage": 2340,
+      "energySources": {
+        "solar": 48,
+        "grid": 35,
+        "wind": 12,
+        "generator": 5
+      },
+      "trendData": {
+        "last7Days": [680, 655, 695, 665, 685, 650, 675]
+      },
+      "consumptionBySector": {
+        "lighting": 245,
+        "hvac": 425,
+        "equipment": 285,
+        "others": 130
+      },
+      "powerQuality": {
+        "phaseR": 231,
+        "phaseY": 229,
+        "phaseB": 230,
+        "powerFactor": 0.95,
+        "thd": 2.1,
+        "frequency": 50.1,
+        "voltageVariation": 1.0
+      },
+      "monthlyConsumption": [14200, 13800, 14900, 14500, 15200, 15600, 15300, 14800, 14300, 14600, 14900, 15200],
+      "productionCosts": {
+        "energyCost": [40500, 39400, 42500, 41400, 43400, 44500, 43600, 42200, 40800, 41600, 42500, 43400],
+        "maintenanceCost": [9300, 9100, 9800, 9600, 10000, 10300, 10100, 9700, 9400, 9600, 9800, 10000],
+        "otherCosts": [5000, 4900, 5300, 5200, 5400, 5550, 5450, 5250, 5100, 5200, 5300, 5400]
+      },
+      "alerts": [
+        {
+          "type": "success",
+          "title": "Energy Savings",
+          "message": "Solar contribution increased to 48%",
+          "time": "1 hour ago"
+        },
+        {
+          "type": "info",
+          "title": "New Display",
+          "message": "Energy-efficient display units installed",
+          "time": "4 hours ago"
+        },
+        {
+          "type": "success",
+          "title": "Target Achieved",
+          "message": "Monthly efficiency target exceeded",
+          "time": "1 day ago"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Hyatt Regency",
+      "fullName": "Hyatt Regency Hotel",
+      "location": "Delhi NCR",
+      "status": "online",
+      "efficiency": 86,
+      "currentLoad": 385,
+      "todayUsage": 5480,
+      "energySources": {
+        "solar": 32,
+        "grid": 50,
+        "wind": 9,
+        "generator": 9
+      },
+      "trendData": {
+        "last7Days": [1280, 1240, 1310, 1260, 1295, 1225, 1275]
+      },
+      "consumptionBySector": {
+        "lighting": 460,
+        "hvac": 800,
+        "equipment": 550,
+        "others": 260
+      },
+      "powerQuality": {
+        "phaseR": 229,
+        "phaseY": 231,
+        "phaseB": 230,
+        "powerFactor": 0.90,
+        "thd": 3.5,
+        "frequency": 49.9,
+        "voltageVariation": 2.0
+      },
+      "monthlyConsumption": [26500, 25800, 27900, 27200, 28400, 29200, 28600, 27800, 26800, 27300, 27900, 28400],
+      "productionCosts": {
+        "energyCost": [75600, 73600, 79600, 77600, 81000, 83300, 81500, 79300, 76400, 77900, 79600, 81000],
+        "maintenanceCost": [17400, 16900, 18300, 17900, 18700, 19200, 18800, 18300, 17600, 17900, 18300, 18700],
+        "otherCosts": [9350, 9100, 9850, 9600, 10050, 10350, 10150, 9800, 9500, 9650, 9850, 10050]
+      },
+      "alerts": [
+        {
+          "type": "warning",
+          "title": "Peak Usage",
+          "message": "Conference center at peak capacity",
+          "time": "30 minutes ago"
+        },
+        {
+          "type": "info",
+          "title": "System Upgrade",
+          "message": "Smart thermostat upgrade scheduled",
+          "time": "3 hours ago"
+        },
+        {
+          "type": "success",
+          "title": "Efficiency Improved",
+          "message": "Kitchen equipment optimization complete",
+          "time": "6 hours ago"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Shri Vinayak Ganga Valley",
+      "fullName": "Shri Vinayak Ganga Valley Resort",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "efficiency": 93,
+      "currentLoad": 155,
+      "todayUsage": 2180,
+      "energySources": {
+        "solar": 55,
+        "grid": 28,
+        "wind": 14,
+        "generator": 3
+      },
+      "trendData": {
+        "last7Days": [630, 610, 650, 620, 640, 605, 635]
+      },
+      "consumptionBySector": {
+        "lighting": 230,
+        "hvac": 395,
+        "equipment": 265,
+        "others": 120
+      },
+      "powerQuality": {
+        "phaseR": 230,
+        "phaseY": 229,
+        "phaseB": 231,
+        "powerFactor": 0.97,
+        "thd": 1.8,
+        "frequency": 50.2,
+        "voltageVariation": 0.8
+      },
+      "monthlyConsumption": [13200, 12900, 13900, 13500, 14100, 14600, 14200, 13800, 13300, 13600, 13900, 14200],
+      "productionCosts": {
+        "energyCost": [37600, 36800, 39700, 38500, 40200, 41600, 40500, 39400, 37900, 38800, 39700, 40500],
+        "maintenanceCost": [8700, 8500, 9200, 8900, 9300, 9600, 9400, 9100, 8800, 8950, 9200, 9400],
+        "otherCosts": [4700, 4600, 4950, 4800, 5000, 5200, 5100, 4900, 4750, 4850, 4950, 5050]
+      },
+      "alerts": [
+        {
+          "type": "success",
+          "title": "Solar Excellence",
+          "message": "55% of energy from solar sources",
+          "time": "1 hour ago"
+        },
+        {
+          "type": "info",
+          "title": "Guest Engagement",
+          "message": "Eco-friendly practices adopted by 92% guests",
+          "time": "4 hours ago"
+        },
+        {
+          "type": "success",
+          "title": "Award Recognition",
+          "message": "Green resort certification renewed",
+          "time": "2 days ago"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Royal Developers",
+      "fullName": "Royal Developers Housing Complex",
+      "location": "Greater Noida",
+      "status": "online",
+      "efficiency": 89,
+      "currentLoad": 215,
+      "todayUsage": 3120,
+      "energySources": {
+        "solar": 47,
+        "grid": 38,
+        "wind": 10,
+        "generator": 5
+      },
+      "trendData": {
+        "last7Days": [910, 880, 930, 895, 920, 870, 905]
+      },
+      "consumptionBySector": {
+        "lighting": 330,
+        "hvac": 570,
+        "equipment": 390,
+        "others": 185
+      },
+      "powerQuality": {
+        "phaseR": 230,
+        "phaseY": 230,
+        "phaseB": 229,
+        "powerFactor": 0.93,
+        "thd": 2.4,
+        "frequency": 50.0,
+        "voltageVariation": 1.2
+      },
+      "monthlyConsumption": [19000, 18500, 20000, 19500, 20300, 20900, 20500, 19900, 19200, 19600, 20000, 20400],
+      "productionCosts": {
+        "energyCost": [54200, 52800, 57000, 55600, 57900, 59600, 58500, 56800, 54800, 55900, 57000, 58200],
+        "maintenanceCost": [12500, 12200, 13200, 12800, 13400, 13800, 13500, 13100, 12700, 12900, 13200, 13500],
+        "otherCosts": [6700, 6550, 7100, 6900, 7200, 7400, 7250, 7050, 6800, 6950, 7100, 7250]
+      },
+      "alerts": [
+        {
+          "type": "info",
+          "title": "Community Update",
+          "message": "Energy dashboard access provided to all residents",
+          "time": "2 hours ago"
+        },
+        {
+          "type": "success",
+          "title": "Cost Savings",
+          "message": "Common area costs reduced by 18%",
+          "time": "5 hours ago"
+        },
+        {
+          "type": "warning",
+          "title": "Maintenance Alert",
+          "message": "Tower B transformer service due next week",
+          "time": "1 day ago"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "The Bagh Villa",
+      "fullName": "The Bagh Villa Luxury Resort",
+      "location": "Kanpur, Uttar Pradesh",
+      "status": "online",
+      "efficiency": 95,
+      "currentLoad": 142,
+      "todayUsage": 1980,
+      "energySources": {
+        "solar": 58,
+        "grid": 25,
+        "wind": 15,
+        "generator": 2
+      },
+      "trendData": {
+        "last7Days": [580, 560, 595, 570, 590, 555, 585]
+      },
+      "consumptionBySector": {
+        "lighting": 210,
+        "hvac": 360,
+        "equipment": 245,
+        "others": 110
+      },
+      "powerQuality": {
+        "phaseR": 231,
+        "phaseY": 230,
+        "phaseB": 230,
+        "powerFactor": 0.98,
+        "thd": 1.6,
+        "frequency": 50.2,
+        "voltageVariation": 0.7
+      },
+      "monthlyConsumption": [12000, 11700, 12600, 12300, 12800, 13200, 12900, 12500, 12100, 12300, 12600, 12900],
+      "productionCosts": {
+        "energyCost": [34200, 33400, 35900, 35100, 36500, 37600, 36800, 35600, 34500, 35100, 35900, 36800],
+        "maintenanceCost": [7900, 7700, 8300, 8100, 8450, 8700, 8500, 8200, 7950, 8100, 8300, 8500],
+        "otherCosts": [4250, 4150, 4500, 4400, 4550, 4700, 4600, 4450, 4300, 4400, 4500, 4600]
+      },
+      "alerts": [
+        {
+          "type": "success",
+          "title": "Sustainability Leader",
+          "message": "Highest solar contribution at 58%",
+          "time": "30 minutes ago"
+        },
+        {
+          "type": "success",
+          "title": "Perfect Score",
+          "message": "95% efficiency rating achieved",
+          "time": "2 hours ago"
+        },
+        {
+          "type": "info",
+          "title": "Guest Amenity",
+          "message": "Energy monitoring available in villa suites",
+          "time": "5 hours ago"
+        }
+      ]
+    }
+  ]
+}

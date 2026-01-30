@@ -90,11 +90,20 @@ const renderFacilities = () => {
             statsObserver.observe(card);
         });
         
-        // Add ripple effect to new buttons
+        // Add ripple effect and navigation to new buttons
         document.querySelectorAll('.facility-btn').forEach(button => {
             button.style.position = 'relative';
             button.style.overflow = 'hidden';
             button.addEventListener('click', createRipple);
+            
+            // Add navigation to dashboard
+            button.addEventListener('click', (e) => {
+                const facilityCard = e.target.closest('.facility-card');
+                const facilityId = facilityCard.getAttribute('data-facility-id');
+                setTimeout(() => {
+                    window.location.href = `../Dashboard_data/dashboard.html?facility=${facilityId}`;
+                }, 300); // Small delay for ripple effect
+            });
         });
     }, 100);
 };
@@ -298,11 +307,24 @@ const createRipple = (event) => {
     button.appendChild(ripple);
 };
 
-// Add ripple effect to all buttons
+// Add ripple effect and navigation to all buttons
 document.querySelectorAll('.estimate-btn, .facility-btn').forEach(button => {
     button.style.position = 'relative';
     button.style.overflow = 'hidden';
     button.addEventListener('click', createRipple);
+    
+    // Add navigation for facility buttons
+    if (button.classList.contains('facility-btn')) {
+        button.addEventListener('click', (e) => {
+            const facilityCard = e.target.closest('.facility-card');
+            if (facilityCard) {
+                const facilityId = facilityCard.getAttribute('data-facility-id');
+                setTimeout(() => {
+                    window.location.href = `../Dashboard_data/dashboard.html?facility=${facilityId}`;
+                }, 300); // Small delay for ripple effect
+            }
+        });
+    }
 });
 
 // ==================== SCROLL PROGRESS INDICATOR ====================

@@ -1,0 +1,35 @@
+[FONTS]
+Primary Font Family:   "Poppins", "Roboto", or "Montserrat"
+                       *Rationale: The site uses a geometric, clean sans-serif typeface characteristic of modern tech brands. Headings are bold and approachable, while body text is legible and rounded.*
+
+Secondary Font Family: System Sans-serif (Fallback)
+
+[COLOR PALETTE]
+# Dark Mode / Hero Section Theme
+Primary Background:    #020420  (Deep Navy / Almost Black)
+                       *Used in the main hero section to create a cinematic, high-tech feel.*
+
+Text Primary:          #FFFFFF  (Pure White)
+                       *Used for main headlines and body text on dark backgrounds.*
+
+Brand Accent (Light):  #9D8CFF  (Lavender / Neon Purple)
+                       *Used for the "OTTOCLICK" highlight in the headline and the central lightning bolt icon. Adds a "glow" effect.*
+
+Brand Accent (Dark):   #241e3d  (Dark Violet)
+                       *Likely used for button backgrounds (like the "ESTIMATE" button) or card backgrounds.*
+
+Header Background:     #FFFFFF  (White)
+                       *The top navigation bar is white with dark text (#000000) for high contrast.*
+
+[THEME & VISUAL STYLE]
+Style Category:        Futuristic / Smart Tech / Dark Mode
+Visual Motifs:         
+- 3D Isometric Illustrations: Uses "dollhouse" style cutaways of homes to show connectivity.
+- Neon Glow Effects: Cyan and purple glowing lines represent wiring, data, and electricity.
+- High Contrast: Stark contrast between the deep dark background and the bright neon accents.
+- Clean Layout: Generous whitespace (or "dark space") to prevent clutter.
+
+[UI ELEMENTS]
+Buttons:               Pill-shaped or rounded rectangles with icons (e.g., the lightning bolt).
+Navigation:            Minimalist horizontal menu with drop-down indicators.
+Cards:                 outlined or slightly lighter dark backgrounds for statistics (10+, 30+).
